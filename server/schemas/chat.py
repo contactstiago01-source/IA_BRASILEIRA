@@ -13,8 +13,3 @@ class ChatRequest(BaseModel):
     history: list[Message] = Field(default_factory=list, max_length=20)
     mode: ModeName = "reasoning"
     provider: ProviderName = "gemini"
-
-class ChatResponse(BaseModel):
-    reply: str
-    provider: str
-    model: str
