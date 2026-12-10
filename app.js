@@ -23,5 +23,8 @@ $("#newChat").addEventListener("click",startConversation);
 $("#clearChat").addEventListener("click",()=>{const c=current();if(!c)return;c.messages=[];c.title="Nova conversa";save();render()});
 $("#menuToggle").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>sendMessage(b.dataset.prompt)));
+function syncModelOptions(){const provider=$("#providerSelect").value;const models=provider==="gemini"?[{id:"gemini-2.5-flash",label:"Gemini 2.5 Flash"}]:[{id:"openrouter/free",label:"OpenRouter — modelo gratuito automático"}];const select=$("#modelSelect");select.innerHTML="";models.forEach(model=>{const option=document.createElement("option");option.value=model.id;option.textContent=model.label;select.append(option)})}
+$("#providerSelect").addEventListener("change",syncModelOptions);
+syncModelOptions();
 if(conversations.length)activeId=conversations[0].id;else{const c={id:makeId(),title:"Nova conversa",messages:[],updatedAt:Date.now()};conversations.unshift(c);activeId=c.id;save()}
 render();checkBackend();
