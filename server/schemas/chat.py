@@ -13,3 +13,4 @@ class ChatRequest(BaseModel):
     history: list[Message] = Field(default_factory=list, max_length=20)
     mode: ModeName = "reasoning"
     provider: ProviderName = "gemini"
+    model: str | None = Field(default=None, min_length=1, max_length=120)
