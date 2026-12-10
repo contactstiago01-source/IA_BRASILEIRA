@@ -28,5 +28,5 @@ async def answer_research(payload: ChatRequest) -> dict:
     messages = [{"role": "system", "content": system + "\n\nFONTES RECUPERADAS:\n" + "\n\n".join(blocks)}]
     messages.extend(item.model_dump() for item in payload.history[-8:])
     messages.append({"role": "user", "content": payload.message})
-    reply, model = await generate(payload.provider, messages)
+    reply, model = await generate(payload.provider, messages, payload.model)
     return {"reply": reply, "provider": f"Exa + {payload.provider}", "model": model, "sources": sources}
