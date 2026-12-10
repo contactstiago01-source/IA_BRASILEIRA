@@ -3,13 +3,12 @@ services:
     name: ia-brasileira-api
     runtime: python
     plan: free
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.11
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn server.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
       - key: GOOGLE_API_KEY
         sync: false
       - key: OPENROUTER_API_KEY
