@@ -1,61 +1,40 @@
 # IA Brasileira
 
-Iniciativa independente de origem brasileira dedicada à pesquisa, ao desenvolvimento e à colaboração em inteligência artificial, com visão internacional e arquitetura tecnológica híbrida.
+Iniciativa independente de origem brasileira dedicada à pesquisa, ao desenvolvimento e à colaboração em inteligência artificial, com visão internacional.
 
-## Aplicação de teste — versão inicial
+## Estado atual
+O repositório contém uma interface web experimental e um backend FastAPI modular. A API possui adaptadores para Google Gemini e OpenRouter e um fluxo de pesquisa com Exa. **A publicação e o teste ponta a ponta do backend ainda dependem da configuração do ambiente de hospedagem e das chaves secretas.**
 
-O repositório agora contém o primeiro protótipo navegável da interface do **Assistente Inteligente**.
+## Arquitetura
+- `server/api`: rotas HTTP.
+- `server/schemas`: contratos e validação.
+- `server/services`: orquestração dos casos de uso.
+- `server/providers`: adaptadores Gemini/OpenRouter e registro.
+- `server/core`: configuração central.
+- `tests`: testes automatizados.
+- `docs/ARQUITETURA.md`: desenho técnico.
+- `docs/ROADMAP.md`: etapas futuras.
 
-- Interface responsiva de conversação.
-- Criação de novas conversas.
-- Histórico salvo no armazenamento local do navegador.
-- Sugestões de tarefas para testar a experiência.
-- Modo de demonstração com respostas simuladas.
+## Executar localmente
+1. Python 3.11 ou superior.
+2. Crie um ambiente virtual e instale `pip install -r requirements.txt`.
+3. Configure variáveis de ambiente com base em `.env.example`. Nunca comite valores reais.
+4. Execute `uvicorn server.main:app --reload`.
+5. Abra `http://127.0.0.1:8000/docs`.
+6. Rode `pytest`.
 
-> **Limitação importante:** esta versão ainda não utiliza um modelo real de IA, não possui autenticação e não sincroniza conversas entre dispositivos. O histórico fica apenas no navegador utilizado. Não insira dados pessoais ou confidenciais.
+## Variáveis secretas
+- `GOOGLE_API_KEY`
+- `OPENROUTER_API_KEY`
+- `EXA_API_KEY`
 
-## Como testar
+No Render, cadastre os valores na área Environment. Não coloque segredos no frontend, README, YAML ou commits.
 
-1. Abra a página publicada pelo GitHub Pages, quando a publicação estiver habilitada; ou abra o arquivo index.html em um navegador.
-2. Clique em **Nova conversa**.
-3. Envie uma mensagem ou escolha uma sugestão.
-4. Atualize a página para verificar o histórico local.
-5. Teste em uma tela de celular e em um computador.
+## Publicação
+O arquivo `render.yaml` descreve o serviço de API. GitHub Pages hospeda somente o frontend; não executa Python. Depois de publicar a API, configure a URL pública em `config.js`.
 
-## Próximas etapas
+## Segurança e limitações
+Esta versão ainda não possui autenticação, banco de dados, persistência central de conversas, rate limiting nem proteção contra abuso. Não use dados sensíveis e não apresente o protótipo como serviço pronto para produção. Revogue chaves que já tenham sido expostas e cadastre somente chaves novas no servidor.
 
-1. Criar backend com API e configuração segura.
-2. Integrar um primeiro modelo de IA sem expor chaves no navegador.
-3. Implementar cadastro, autenticação e isolamento de dados.
-4. Persistir conversas em banco de dados.
-5. Criar roteador de modelos, métricas e painel administrativo.
-6. Adicionar testes automatizados e documentação da API.
-
-## Direção técnica
-
-A arquitetura de referência prevê uma aplicação modular, com frontend web, backend, camada de integração de modelos, persistência, segurança e observabilidade. As tecnologias finais serão confirmadas por testes de compatibilidade, custo, desempenho e licenciamento.
-
-## Estrutura atual
-
-- index.html — interface.
-- style.css — estilos responsivos.
-- app.js — interação e armazenamento local.
-- docs/STATUS-DO-PROTOTIPO.md — escopo e critérios de validação.
-
-## Segurança e colaboração
-
-Nunca publique tokens, senhas, chaves de API, dados pessoais ou arquivos privados. Antes de contribuir, consulte as políticas de contribuição e segurança do projeto.
-
-**Status:** protótipo de interface em desenvolvimento; ainda não é um serviço de IA pronto para produção.
-
-## Integração com modelos reais — fase experimental
-
-Foi adicionada uma API FastAPI para conectar o chat ao OpenRouter sem expor credenciais no navegador. O primeiro modo usa o roteador gratuito `openrouter/free`, que seleciona um modelo gratuito disponível.
-
-- Backend: `server/main.py`
-- Dependências: `requirements.txt`
-- Deploy de referência: `render.yaml`
-- Configuração pública da URL do backend: `config.js`
-- Guia de publicação e testes: [docs/INTEGRACAO-OPENROUTER.md](docs/INTEGRACAO-OPENROUTER.md)
-
-**Atenção:** a integração só responderá com IA real depois que o backend for publicado, a variável secreta `OPENROUTER_API_KEY` for configurada no servidor e a URL pública for informada em `config.js`. Nunca coloque a chave no GitHub. O backend ainda é experimental e não possui autenticação nem proteção contra abuso.
+## Direção do projeto
+O objetivo de longo prazo inclui avaliar modelos abertos, desenvolver componentes próprios e publicar pesquisa reproduzível. Integrações com provedores externos são infraestrutura de experimentação, não modelos próprios.
