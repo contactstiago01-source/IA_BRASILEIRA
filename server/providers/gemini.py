@@ -7,21 +7,11 @@ async def generate(client: httpx.AsyncClient, messages: list[dict]) -> tuple[str
         raise HTTPException(status_code=503, detail="Gemini não configurado: cadastre GOOGLE_API_KEY no ambiente do backend.")
     system_text = messages[0]["content"] if messages and messages[0]["role"] == "system" else "Responda em português brasileiro."
     history = messages[1:] if messages and messages[0]["role"] == "system" else messages
-    contents = [
-        {
-            "role": "model" if item["role"] == "assistant" else "user",
-            "parts": [{"text": item["content"]}],
-        }
-        for item in history
-    ]
+    contents = [{"role": "model" if item["role"] == "assistant" else "user", "parts": [{"text": item["content"]}]} for item in history]
     response = await client.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{config.DEFAULT_GEMINI_MODEL}:generateContent",
         headers={"x-goog-api-key": config.GEMINI_API_KEY},
-        json={
-            "systemInstruction": {"parts": [{"text": system_text}]},
-            "contents": contents,
-            "generationConfig": {"temperature": 0.4, "maxOutputTokens": 1800},
-        },
+        json={"systemInstruction": {"parts": [{"text": system_text}]}, "contents": contents, "generationConfig": {"temperature": 0.4, "maxOutputTokens": 1800}},
     )
     if response.status_code >= 400:
         detail = "O Gemini recusou a solicitação. Confira a chave, o modelo e os limites da conta."
@@ -32,7 +22,7 @@ async def generate(client: httpx.AsyncClient, messages: list[dict]) -> tuple[str
         raise HTTPException(status_code=502, detail=detail)
     data = response.json()
     parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-    answer = "\\n".join(part.get("text", "") for part in parts if part.get("text"))
+    answer = "\n".join(part.get("text", "") for part in parts if part.get("text"))
     if not answer:
         raise HTTPException(status_code=502, detail="O Gemini não retornou conteúdo textual.")
     return answer, config.DEFAULT_GEMINI_MODEL
