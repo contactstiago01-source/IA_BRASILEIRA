@@ -77,7 +77,7 @@ async def generate_answer(client: httpx.AsyncClient, provider: str, messages: li
             contents.append({"role": role, "parts": [{"text": item["content"]}]})
         response = await client.post(
             f"{GEMINI_URL}/{GEMINI_MODEL}:generateContent",
-            params={"key": api_key},
+            headers={"x-goog-api-key": api_key},
             json={
                 "systemInstruction": {"parts": [{"text": system_instruction}]},
                 "contents": contents,
