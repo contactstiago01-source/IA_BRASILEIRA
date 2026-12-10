@@ -47,3 +47,15 @@ A arquitetura de referência prevê uma aplicação modular, com frontend web, b
 Nunca publique tokens, senhas, chaves de API, dados pessoais ou arquivos privados. Antes de contribuir, consulte as políticas de contribuição e segurança do projeto.
 
 **Status:** protótipo de interface em desenvolvimento; ainda não é um serviço de IA pronto para produção.
+
+## Integração com modelos reais — fase experimental
+
+Foi adicionada uma API FastAPI para conectar o chat ao OpenRouter sem expor credenciais no navegador. O primeiro modo usa o roteador gratuito `openrouter/free`, que seleciona um modelo gratuito disponível.
+
+- Backend: `server/main.py`
+- Dependências: `requirements.txt`
+- Deploy de referência: `render.yaml`
+- Configuração pública da URL do backend: `config.js`
+- Guia de publicação e testes: [docs/INTEGRACAO-OPENROUTER.md](docs/INTEGRACAO-OPENROUTER.md)
+
+**Atenção:** a integração só responderá com IA real depois que o backend for publicado, a variável secreta `OPENROUTER_API_KEY` for configurada no servidor e a URL pública for informada em `config.js`. Nunca coloque a chave no GitHub. O backend ainda é experimental e não possui autenticação nem proteção contra abuso.
