@@ -8,43 +8,20 @@ router = APIRouter()
 
 @router.get("/")
 async def root():
-    return {
-        "name": config.APP_NAME,
-        "version": config.APP_VERSION,
-        "status": "online",
-        "message": "API experimental da IA Brasileira",
-    }
+    return {"name": config.APP_NAME, "version": config.APP_VERSION, "status": "online", "message": "API experimental da IA Brasileira"}
 
 @router.get("/health")
 async def health():
-    return {
-        "status": "ok",
-        "version": config.APP_VERSION,
-        "providers": {
-            "gemini_configured": bool(config.GEMINI_API_KEY),
-            "openrouter_configured": bool(config.OPENROUTER_API_KEY),
-            "research_configured": bool(config.EXA_API_KEY),
-        },
-    }
+    return {"status": "ok", "version": config.APP_VERSION, "providers": {
+        "gemini_configured": bool(config.GEMINI_API_KEY),
+        "openrouter_configured": bool(config.OPENROUTER_API_KEY),
+        "research_configured": bool(config.EXA_API_KEY)}}
 
 @router.get("/api/models")
 async def models():
-    return {
-        "providers": [
-            {
-                "id": "gemini",
-                "name": "Google Gemini",
-                "configured": bool(config.GEMINI_API_KEY),
-                "models": [{"id": config.DEFAULT_GEMINI_MODEL, "name": "Gemini Flash"}],
-            },
-            {
-                "id": "openrouter",
-                "name": "OpenRouter",
-                "configured": bool(config.OPENROUTER_API_KEY),
-                "models": [{"id": config.DEFAULT_OPENROUTER_MODEL, "name": "OpenRouter Free Router"}],
-            },
-        ]
-    }
+    return {"providers": [
+        {"id": "gemini", "name": "Google Gemini", "configured": bool(config.GEMINI_API_KEY), "models": [{"id": config.DEFAULT_GEMINI_MODEL, "name": "Gemini Flash"}]},
+        {"id": "openrouter", "name": "OpenRouter", "configured": bool(config.OPENROUTER_API_KEY), "models": [{"id": config.DEFAULT_OPENROUTER_MODEL, "name": "OpenRouter Free Router"}]}]}
 
 @router.post("/api/chat")
 async def chat(payload: ChatRequest):
