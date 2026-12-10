@@ -1,10 +1,40 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Protótipo inicial do assistente de inteligência artificial da iniciativa IA Brasileira."><title>IA Brasileira — Assistente</title><link rel="stylesheet" href="style.css"></head>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Assistente experimental da iniciativa IA Brasileira.">
+<title>IA Brasileira — Assistente</title><link rel="stylesheet" href="style.css">
+</head>
 <body><div class="app-shell">
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">IA</div><div><strong>IA Brasileira</strong><small>Assistente inteligente</small></div></div>
-<button class="new-chat" id="newChat">＋ <span>Nova conversa</span></button><div class="side-label">SUAS CONVERSAS</div><nav id="history" class="history" aria-label="Histórico de conversas"></nav>
-<div class="sidebar-bottom"><div class="mode-note"><span class="status-dot"></span><div><strong>Modo de teste</strong><small>Respostas simuladas</small></div></div><a href="https://github.com/contactstiago01-source/IA_BRASILEIRA" target="_blank" rel="noreferrer">Projeto no GitHub ↗</a></div></aside>
-<main class="main"><header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="top-title">Assistente <span class="test-pill">PROTÓTIPO</span></div><button class="clear-button" id="clearChat" title="Limpar conversa atual">Limpar conversa</button></header>
-<section class="workspace"><div class="chat" id="chat"><div class="welcome" id="welcome"><div class="welcome-icon">✳</div><p class="eyebrow">TECNOLOGIA BRASILEIRA · VISÃO GLOBAL</p><h1>Como posso ajudar<br><span>hoje?</span></h1><p class="welcome-copy">Este é o primeiro ambiente de testes da IA Brasileira. Experimente a interface e registre ideias para as próximas versões.</p>
-<div class="suggestions"><button class="suggestion" data-prompt="Explique inteligência artificial de forma simples."><span>✦</span><b>Aprender</b><small>Explique IA de forma simples</small></button><button class="suggestion" data-prompt="Ajude-me a organizar um projeto de tecnologia em etapas."><span>⌘</span><b>Planejar</b><small>Organize um projeto por etapas</small></button><button class="suggestion" data-prompt="Crie um exemplo de código Python para iniciantes."><span>{ }</span><b>Programar</b><small>Crie um exemplo em Python</small></button><button class="suggestion" data-prompt="Quais são os cuidados para usar IA com responsabilidade?"><span>◎</span><b>Pesquisar</b><small>Uso responsável da IA</small></button></div></div><div class="messages" id="messages" aria-live="polite"></div></div>
-<form class="composer" id="composer"><label class="sr-only" for="prompt">Digite sua mensagem</label><textarea id="prompt" rows="1" maxlength="4000" placeholder="Envie uma mensagem..." required></textarea><div class="composer-footer"><span>Enter para enviar · Shift + Enter para quebrar linha</span><button id="send" type="submit" aria-label="Enviar mensagem">↑</button></div></form><p class="disclaimer">Protótipo experimental. As respostas são simuladas e não são geradas por um modelo real de IA.</p></section></main></div><script src="app.js"></script></body></html>
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-mark">IA</div><div><strong>IA Brasileira</strong><small>Assistente inteligente</small></div></div>
+<button class="new-chat" id="newChat">＋ <span>Nova conversa</span></button>
+<div class="side-label">SUAS CONVERSAS</div><nav id="history" class="history" aria-label="Histórico de conversas"></nav>
+<div class="sidebar-bottom"><div class="mode-note"><span class="status-dot" id="statusDot"></span><div><strong id="connectionTitle">Modo de teste</strong><small id="connectionText">API aguardando configuração</small></div></div><a href="https://github.com/contactstiago01-source/IA_BRASILEIRA" target="_blank" rel="noreferrer">Projeto no GitHub ↗</a></div>
+</aside>
+<main class="main">
+<header class="topbar">
+<button class="mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button>
+<div class="top-title">Assistente <span class="test-pill" id="modePill">AMBIENTE DE TESTES</span></div>
+<button class="clear-button" id="clearChat" title="Limpar conversa atual">Limpar conversa</button>
+</header>
+<section class="model-toolbar" aria-label="Configurações do modelo">
+<label>Provedor<select id="providerSelect" disabled><option>OpenRouter</option></select></label>
+<label>Modelo<select id="modelSelect"><option value="openrouter/free">Automático — modelo gratuito disponível</option></select></label>
+<label>Modo<select id="modeSelect"><option value="auto">Automático</option><option value="fast">Rápido</option><option value="reasoning" selected>Raciocínio avançado</option><option value="coding">Programação</option></select></label>
+<span class="api-status" id="apiStatus">Backend não conectado</span>
+</section>
+<section class="workspace">
+<div class="chat" id="chat">
+<div class="welcome" id="welcome"><div class="welcome-icon">✳</div><p class="eyebrow">TECNOLOGIA BRASILEIRA · VISÃO GLOBAL</p><h1>Como posso ajudar<br><span>hoje?</span></h1><p class="welcome-copy">Ambiente experimental da IA Brasileira. Conecte o backend para conversar com modelos reais.</p>
+<div class="suggestions">
+<button class="suggestion" data-prompt="Explique inteligência artificial de forma simples."><span>✦</span><b>Aprender</b><small>Explique IA de forma simples</small></button>
+<button class="suggestion" data-prompt="Ajude-me a organizar um projeto de tecnologia em etapas."><span>⌘</span><b>Planejar</b><small>Organize um projeto por etapas</small></button>
+<button class="suggestion" data-prompt="Crie um exemplo de código Python para iniciantes."><span>{ }</span><b>Programar</b><small>Crie um exemplo em Python</small></button>
+<button class="suggestion" data-prompt="Quais são os cuidados para usar IA com responsabilidade?"><span>◎</span><b>Pesquisar</b><small>Uso responsável da IA</small></button>
+</div></div><div class="messages" id="messages" aria-live="polite"></div>
+</div>
+<form class="composer" id="composer"><label class="sr-only" for="prompt">Digite sua mensagem</label><textarea id="prompt" rows="1" maxlength="4000" placeholder="Envie uma mensagem..." required></textarea><div class="composer-footer"><span>Enter para enviar · Shift + Enter para quebrar linha</span><button id="send" type="submit" aria-label="Enviar mensagem">↑</button></div></form>
+<p class="disclaimer" id="disclaimer">Sem backend conectado: respostas de demonstração. Configure a API para usar um modelo real.</p>
+</section></main></div>
+<script src="config.js"></script><script src="app.js"></script></body></html>
