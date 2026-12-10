@@ -1,42 +1,30 @@
-# Integração OpenRouter — ambiente de testes
+# Provedores de IA — IA Brasileira
 
-## O que foi implementado
-- API FastAPI com endpoints /health, /api/models e /api/chat.
-- Integração OpenRouter usando o roteador gratuito openrouter/free.
-- Chave lida exclusivamente da variável de ambiente OPENROUTER_API_KEY.
-- Modos Automático, Rápido, Raciocínio avançado e Programação.
-- CORS limitado ao GitHub Pages do projeto e endereços locais.
-- Histórico recente enviado ao modelo para manter contexto.
+## Integração disponível
+O backend FastAPI oferece seleção de provedor por solicitação:
+- **Google Gemini** (padrão da interface): usa a Gemini Developer API pelo endpoint generateContent.
+- **OpenRouter**: usa o roteador openrouter/free como alternativa.
+- **Pesquisa na web**: consulta Exa Search e envia os trechos recuperados ao provedor selecionado para síntese com referências.
 
-## Publicar o backend no Render
-1. Acesse https://render.com/ e conecte sua conta GitHub.
-2. Crie um novo Blueprint e selecione este repositório.
-3. O Render detectará render.yaml e criará o serviço ia-brasileira-api.
-4. No painel do serviço, adicione OPENROUTER_API_KEY como variável secreta. Use uma chave NOVA, criada depois de revogar as chaves expostas.
-5. Aguarde o deploy e teste SUA-URL/health. Deve retornar status ok.
-6. Copie a URL pública do serviço e informe em config.js na variável window.IA_API_BASE_URL. Faça commit.
-7. Abra o GitHub Pages, recarregue e teste uma pergunta.
+## Variáveis secretas do backend
+Cadastre no painel do serviço de hospedagem, nunca no GitHub:
+- `GOOGLE_API_KEY`: chave nova do Google AI Studio.
+- `OPENROUTER_API_KEY`: chave OpenRouter nova.
+- `EXA_API_KEY`: chave Exa para pesquisa web.
 
-## Teste local
-Instale com pip install -r requirements.txt, defina OPENROUTER_API_KEY no ambiente e execute:
-uvicorn server.main:app --reload
-A API ficará em http://127.0.0.1:8000.
+Se uma chave já foi compartilhada em conversa, captura de tela ou commit, revogue-a e gere outra antes de cadastrar. Não cole segredos em Issues, README, arquivos .js ou YAML.
 
-## Limites e custos
-O backend usa openrouter/free, que seleciona um modelo gratuito disponível. Disponibilidade, velocidade e limites dependem do OpenRouter e dos provedores. Consulte https://openrouter.ai/collections/free-models.
+## Publicar no Render
+1. Conecte o repositório `contactstiago01-source/IA_BRASILEIRA` ao Render como Blueprint.
+2. O arquivo `render.yaml` declara o serviço `ia-brasileira-api` e solicita as três variáveis secretas.
+3. Cadastre os valores das chaves novas na área Environment do serviço.
+4. Aguarde o deploy e abra `https://SUA-URL/health`. O retorno deve indicar quais provedores estão configurados, sem revelar as chaves.
+5. Copie a URL real do serviço e configure `window.IA_API_BASE_URL` em `config.js` (sem barra final).
 
-## Segurança
-- Nunca commitar chaves, tokens ou arquivos .env reais.
-- Revogue chaves compartilhadas em chats, capturas de tela ou commits.
-- O plano gratuito do Render pode suspender serviços ociosos e ter limites próprios.
-- Esta API é experimental: ainda não possui autenticação, quotas por usuário, banco de dados ou proteção contra abuso. Não use dados sensíveis nem disponibilize publicamente sem esses controles.
+## Testes
+- Selecione Google Gemini e envie uma pergunta simples.
+- Selecione OpenRouter e repita a pergunta.
+- Selecione Pesquisa na web (Exa + IA) para pesquisar com o provedor selecionado.
 
-
-## Pesquisa na web — Exa + OpenRouter
-O modo **Pesquisa na web (Exa + IA)** consulta a Exa Search API e envia os trechos recuperados ao modelo OpenRouter para elaborar uma resposta com referências numeradas.
-- Segredo adicional no servidor: EXA_API_KEY.
-- Endpoint: POST /api/research.
-- O modo de pesquisa exige EXA_API_KEY e OPENROUTER_API_KEY.
-- Configure as duas variáveis no painel Render (Environment). Não coloque valores em render.yaml, config.js ou no GitHub.
-- Para Blueprint já existente, adicione manualmente EXA_API_KEY no serviço Render; sync: false não solicita novamente segredos em serviços já criados.
-- A Exa pode ter limites e custos conforme o plano. Verifique o painel e os preços antes de uso intensivo.
+## Segurança e limitações
+As chaves são lidas apenas de variáveis de ambiente do servidor. Não coloque chaves no frontend. O projeto ainda é experimental e não possui autenticação, quotas por usuário ou proteção contra abuso; monitore custos e limites e não envie dados sensíveis. O GitHub Pages hospeda apenas o frontend; a API precisa estar publicada separadamente.
