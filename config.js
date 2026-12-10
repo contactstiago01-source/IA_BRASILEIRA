@@ -1,1 +1,4 @@
-// Após publicar o backend, informe aqui a URL pública dele, sem a barra final.\n// Exemplo: https://ia-brasileira-api.onrender.com\n// Nunca coloque chaves de API neste arquivo.\nwindow.IA_API_BASE_URL = "";\n
+// Após publicar o backend, informe aqui a URL pública dele, sem a barra final.
+// Exemplo: https://ia-brasileira-api.onrender.com
+// Nunca coloque chaves de API neste arquivo.
+window.IA_API_BASE_URL = "";
